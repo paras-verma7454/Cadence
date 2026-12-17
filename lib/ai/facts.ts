@@ -15,6 +15,7 @@ import {
   type EmployeeStats,
   type Flag,
 } from "./stats";
+import { redactPII, sanitizeUntrustedText } from "./text";
 
 export {
   analyzeEmployeeStats,
@@ -214,10 +215,9 @@ export function buildTeamAnalysis(
       // limits are tight.
       for (const review of reviews.slice(-2)) {
         const commentId = `C${++commentCounter}`;
-        const excerpt =
-          review.comment.length > 200
-            ? `${review.comment.slice(0, 200)}…`
-            : review.comment;
+        // Prompt hygiene: invisible characters stripped, contact details redacted.
+        const clean = redactPII(sanitizeUntrustedText(review.comment));
+        const excerpt = clean.length > 200 ? `${clean.slice(0, 200)}…` : clean;
         addFact({
           id: commentId,
           employeeId: employee.id,
@@ -276,7 +276,7 @@ export function buildTeamAnalysis(
       employeeId: null,
       kind: "team",
       text: asOfPeriod
-        ? `View as of ${monthLabel(asOfPeriod)}: ${reviewCount} reviews included across ${periods.length} month${periods.length === 1 ? "" : "s"} (nothing after ${monthLabel(asOfPeriod)} is considered).`
+        ? `View as of ${monthLabel(asOfPeriod)}: ${reviewCount} reviews from ${employees.length} employees across ${periods.length} month${periods.length === 1 ? "" : "s"} (nothing after ${monthLabel(asOfPeriod)} is considered).`
         : `Open review month ${monthLabel(openPeriod)}: ${reviewedThisMonth} of ${employees.length} employees reviewed so far.`,
     },
     true,

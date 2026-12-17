@@ -77,6 +77,7 @@ export function createGeminiProvider(opts: {
             contents: [{ role: "user", parts: [{ text: input.user }] }],
             generationConfig: {
               temperature: 0.2,
+              maxOutputTokens: 1500,
               responseMimeType: "application/json",
               responseSchema: input.responseSchema,
             },
@@ -181,6 +182,8 @@ export function createGroqProvider(opts: {
 export function buildProviderOrder(
   env: Record<string, string | undefined> = process.env,
 ): AIProvider[] {
+  // Kill switch: one env var turns every external AI call into the computed path.
+  if (env.AI_ENABLED === "false") return [];
   const primary: ProviderName = env.AI_PROVIDER === "groq" ? "groq" : "gemini";
   const gemini = createGeminiProvider({
     apiKey: env.GEMINI_API_KEY,

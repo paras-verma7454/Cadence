@@ -278,8 +278,8 @@ function drawFigure(caption: string, src: string): void {
   ).openImage(abs);
   const contentWidth =
     doc.page.width - doc.page.margins.left - doc.page.margins.right;
-  const maxW = Math.min(contentWidth, 276);
-  const maxH = 190;
+  const maxW = Math.min(contentWidth, 240);
+  const maxH = 140;
   const scale = Math.min(maxW / image.width, maxH / image.height);
   const w = image.width * scale;
   const h = image.height * scale;

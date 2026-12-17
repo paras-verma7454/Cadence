@@ -6,7 +6,7 @@ vi.mock("@/lib/db/queries", () => ({
 }));
 
 import { getInsightByKey, saveInsight } from "@/lib/db/queries";
-import { CACHED_FALLBACK_TTL_MS } from "@/lib/ai/cache";
+import { CACHED_FALLBACK_TTL_MS, FORCE_COOLDOWN_MS } from "@/lib/ai/cache";
 import {
   cachedAiInsight,
   type InsightSpec,
@@ -53,8 +53,14 @@ function insightRow(overrides: Partial<InsightRow> = {}): InsightRow {
   };
 }
 
-const PROVIDER_KEYS = ["GEMINI_API_KEY", "GROQ_API_KEY", "AI_PROVIDER"] as const;
+const PROVIDER_KEYS = [
+  "GEMINI_API_KEY",
+  "GROQ_API_KEY",
+  "AI_PROVIDER",
+  "AI_ENABLED",
+] as const;
 let originalEnv: Record<string, string | undefined>;
+let infoSpy: ReturnType<typeof vi.spyOn>;
 
 beforeEach(() => {
   originalEnv = Object.fromEntries(
@@ -62,7 +68,9 @@ beforeEach(() => {
   );
   // No providers configured: the ladder falls straight through to the fallback.
   for (const key of PROVIDER_KEYS) delete process.env[key];
+  infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
   mockedGet.mockReset();
+  mockedGet.mockResolvedValue(null);
   mockedSave.mockReset();
   mockedSave.mockImplementation(async (args) =>
     insightRow({
@@ -76,6 +84,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  infoSpy.mockRestore();
   for (const key of PROVIDER_KEYS) {
     if (originalEnv[key] === undefined) delete process.env[key];
     else process.env[key] = originalEnv[key];
@@ -142,11 +151,47 @@ describe("cachedAiInsight", () => {
     expect(result.value).toEqual({ comment: "computed fallback" });
   });
 
-  it("skips the cache entirely when forced", async () => {
+  it("regenerates when forced and the cooldown has passed", async () => {
+    mockedGet.mockResolvedValue(
+      insightRow({
+        createdAt: new Date(Date.now() - FORCE_COOLDOWN_MS - 1000),
+      }),
+    );
+
     const result = await cachedAiInsight(makeSpec({ force: true }));
 
-    expect(mockedGet).not.toHaveBeenCalled();
     expect(result.cached).toBe(false);
     expect(result.value).toEqual({ comment: "computed fallback" });
+    expect(mockedSave).toHaveBeenCalledTimes(1);
+  });
+
+  it("honours the cooldown when forced on a fresh cache", async () => {
+    mockedGet.mockResolvedValue(
+      insightRow({ createdAt: new Date(Date.now() - 1000) }),
+    );
+
+    const result = await cachedAiInsight(makeSpec({ force: true }));
+
+    expect(result.cached).toBe(true);
+    expect(result.value).toEqual({ comment: "cached" });
+    expect(mockedSave).not.toHaveBeenCalled();
+  });
+
+  it("logs one structured audit line per call", async () => {
+    mockedGet.mockResolvedValue(insightRow());
+
+    await cachedAiInsight(makeSpec());
+
+    expect(infoSpy).toHaveBeenCalledTimes(1);
+    const line = JSON.parse(String(infoSpy.mock.calls[0][0])) as {
+      event: string;
+      kind: string;
+      cached: boolean;
+    };
+    expect(line).toMatchObject({
+      event: "ai_insight",
+      kind: "comment_draft",
+      cached: true,
+    });
   });
 });

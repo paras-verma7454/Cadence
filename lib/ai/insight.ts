@@ -2,14 +2,19 @@
  * One deep engine behind both AI features. A feature module supplies only its
  * input facts, prompt, schema, validator and deterministic fallback; this
  * module owns everything else: cache-key derivation, cache lookup (including
- * the computed-fallback TTL), the provider ladder, persistence and provenance.
+ * the computed-fallback TTL and the forced-regenerate cooldown), the provider
+ * ladder, persistence and provenance.
  */
 import { getInsightByKey, saveInsight } from "@/lib/db/queries";
 import {
   toProviderLabel,
   type AIProviderLabel,
 } from "@/lib/provider-label";
-import { buildCacheKey, isStaleComputedFallback } from "./cache";
+import {
+  buildCacheKey,
+  isForceCoolingDown,
+  isStaleComputedFallback,
+} from "./cache";
 import { formatAttempts, runLadder } from "./ladder";
 import { buildProviderOrder } from "./providers";
 
@@ -45,22 +50,47 @@ export interface InsightResult<T> {
 export async function cachedAiInsight<T>(
   spec: InsightSpec<T>,
 ): Promise<InsightResult<T>> {
+  const startedAt = Date.now();
   const cacheKey = buildCacheKey(spec.kind, spec.version, spec.input);
 
-  if (!spec.force) {
-    const cached = await getInsightByKey(cacheKey);
-    if (cached && !isStaleComputedFallback(cached.provider, cached.createdAt)) {
-      try {
-        return {
-          value: spec.validate(cached.payload),
-          provider: toProviderLabel(cached.provider),
-          model: cached.model,
-          generatedAt: cached.createdAt.toISOString(),
-          cached: true,
-        };
-      } catch {
-        // The cached payload no longer satisfies the current rules: regenerate.
-      }
+  // One structured audit line per call: no content, no names.
+  const log = (entry: {
+    provider: AIProviderLabel;
+    model: string | null;
+    cached: boolean;
+    fallback: boolean;
+  }): void => {
+    console.info(
+      JSON.stringify({
+        event: "ai_insight",
+        kind: spec.kind,
+        ...entry,
+        ms: Date.now() - startedAt,
+      }),
+    );
+  };
+
+  const cached = await getInsightByKey(cacheKey);
+  // A forced regenerate is honoured at most once per cooldown window.
+  const cacheUsable =
+    cached !== null &&
+    !isStaleComputedFallback(cached.provider, cached.createdAt) &&
+    (!spec.force || isForceCoolingDown(cached.createdAt));
+
+  if (cacheUsable) {
+    try {
+      const value = spec.validate(cached.payload);
+      const result = {
+        value,
+        provider: toProviderLabel(cached.provider),
+        model: cached.model,
+        generatedAt: cached.createdAt.toISOString(),
+        cached: true,
+      };
+      log({ provider: result.provider, model: result.model, cached: true, fallback: false });
+      return result;
+    } catch {
+      // The cached payload no longer satisfies the current rules: regenerate.
     }
   }
 
@@ -82,12 +112,19 @@ export async function cachedAiInsight<T>(
     model: ladder.ok ? ladder.model : null,
   });
 
-  return {
+  const result = {
     value,
-    provider: ladder.ok ? ladder.provider : "computed",
+    provider: (ladder.ok ? ladder.provider : "computed") as AIProviderLabel,
     model: ladder.ok ? ladder.model : null,
     generatedAt: saved.createdAt.toISOString(),
     cached: false,
     ...(ladder.ok ? {} : { fallbackReason: formatAttempts(ladder.attempts) }),
   };
+  log({
+    provider: result.provider,
+    model: result.model,
+    cached: false,
+    fallback: !ladder.ok,
+  });
+  return result;
 }

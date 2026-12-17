@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { buildCacheKey, stableStringify } from "@/lib/ai/cache";
+import {
+  buildCacheKey,
+  CACHED_FALLBACK_TTL_MS,
+  FORCE_COOLDOWN_MS,
+  isForceCoolingDown,
+  isStaleComputedFallback,
+  stableStringify,
+} from "@/lib/ai/cache";
 
 describe("stableStringify", () => {
   it("does not depend on object key order", () => {
@@ -54,5 +61,25 @@ describe("buildCacheKey", () => {
     expect(buildCacheKey("team_pulse", "v1", facts)).not.toBe(
       buildCacheKey("comment_draft", "v1", facts),
     );
+  });
+});
+
+describe("fallback TTL and force cooldown", () => {
+  const created = new Date("2026-12-01T00:00:00Z");
+  const at = created.getTime();
+
+  it("marks only computed entries past the TTL as stale", () => {
+    expect(
+      isStaleComputedFallback("computed", created, at + CACHED_FALLBACK_TTL_MS + 1),
+    ).toBe(true);
+    expect(isStaleComputedFallback("computed", created, at + 1000)).toBe(false);
+    expect(
+      isStaleComputedFallback("gemini", created, at + CACHED_FALLBACK_TTL_MS + 1),
+    ).toBe(false);
+  });
+
+  it("cools forced regeneration down inside the window only", () => {
+    expect(isForceCoolingDown(created, at + 1000)).toBe(true);
+    expect(isForceCoolingDown(created, at + FORCE_COOLDOWN_MS)).toBe(false);
   });
 });

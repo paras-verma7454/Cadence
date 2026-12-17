@@ -36,6 +36,14 @@ npm run dev              # http://localhost:3000
 
 Without AI keys the app still works: the Team Pulse and comment draft are computed deterministically from the same facts and labelled as such.
 
+### AI guardrails & privacy
+
+- **Grounded output** - the model only selects and phrases facts computed in code; every cited evidence ID and employee ID is resolved against the catalog, and numbers in the prose are checked against the facts they cite.
+- **Untrusted text** - comments are stripped of invisible characters and have emails/phones redacted before they enter a prompt; the prompts treat all fact text as data, never instructions.
+- **Kill switch** - `AI_ENABLED=false` disables every external AI call and the app serves the deterministic computed summaries.
+- **Cost limits** - one attempt per provider, no retries, request timeouts, and forced regeneration is limited to once per 30 s per cached entry.
+- **Privacy** - only employee names, titles, scores and two comment excerpts (plus the review being drafted) leave the server. The full history stays in Postgres, and the UI always renders the original, unredacted text from the database.
+
 ## Demo path (3 minutes)
 
 1. Sign in as **Priya Nair (Manager)**.

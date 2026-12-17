@@ -32,9 +32,10 @@ flowchart TB
 3. **Validation.** Zod re-checks the shape and every cited evidence ID and employee ID is resolved against the catalog. Structural slips are repaired; invented content is rejected.
 4. **Degradation ladder.** Gemini → Groq → computed summary, one attempt each, failing over only on technical failure. The provider is stored and labelled.
 5. **Content-hash cache.** `sha256(kind + prompt version + facts JSON)`: any new or edited review invalidates the digest automatically.
+6. **Guardrails.** Comments are sanitized and PII-redacted before prompting and treated as data, never instructions; prose numbers must trace to cited evidence (strict for attention, logged elsewhere); `AI_ENABLED=false` kills providers; regenerate is cooled down; calls are audit-logged.
 
 **Why AI this way.** A manager's real problem isn't writing one comment — it's holding 150 reviews in their head — so the main feature synthesises across people: attention, recurring themes, 1:1 questions. That is work nobody can do by hand at this scale. Because the numbers come from code rather than the model, the AI can be wrong in wording but never in arithmetic. And it fails honestly: a computed briefing in the same shape, never an error box. It deliberately produces no AI overall score or sentiment number, which would sit beside three human scores with false authority.
 
-**What I'd improve with more time.** Stream the digest so the first sentence appears immediately; add a number-diff guard (every number in the prose must appear in a cited fact) and a hand-labelled eval set; let the draft learn each manager's voice from their past comments; track whether last month's attention items actually improved.
+**What I'd improve with more time.** Stream the digest so the first sentence appears immediately; add a hand-labelled eval set; let the draft learn each manager's voice from their past comments; track whether last month's attention items actually improved.
 
-**Testing.** Vitest covers the facts rules (skipped months, new joiners, ties), seed invariants, schema acceptance and rejection, ladder failover with mocked providers, cache keys, timeframe snapshots, session tampering and expiry. `npm run eval:ai` compares live Gemini and Groq output on the same facts.
+**Testing.** Vitest covers the facts rules, seed invariants, schema, grounding, prompt hygiene, provider order, ladder failover, cache, the insight engine, snapshots and sessions. `npm run eval:ai` compares live providers.

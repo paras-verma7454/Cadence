@@ -7,7 +7,7 @@ import { buildDraftPrompt } from "./prompts";
 import {
   draftCommentGeminiSchema,
   draftCommentSchemaHint,
-  validateDraftComment,
+  validateDraftCommentForContext,
   type DraftComment,
 } from "./schema";
 
@@ -63,7 +63,12 @@ export async function getCommentDraft(
     prompt: { system, user },
     responseSchema: draftCommentGeminiSchema,
     schemaHint: draftCommentSchemaHint,
-    validate: validateDraftComment,
+    validate: (raw) =>
+      validateDraftCommentForContext(raw, {
+        scores,
+        period: input.period,
+        recentReviews,
+      }),
     fallback: () => buildComputedDraft({ employee, scores, recentReviews }),
   });
 }

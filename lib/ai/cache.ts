@@ -36,6 +36,20 @@ export function isStaleComputedFallback(
 }
 
 /**
+ * Forced regeneration is honoured at most once per window, so a click-happy
+ * client cannot hammer both free tiers. Stored rows make this hold across
+ * serverless instances without new state.
+ */
+export const FORCE_COOLDOWN_MS = 30 * 1000;
+
+export function isForceCoolingDown(
+  createdAt: Date,
+  now: number = Date.now(),
+): boolean {
+  return now - createdAt.getTime() < FORCE_COOLDOWN_MS;
+}
+
+/**
  * Cache key = content hash of (kind, prompt version, input facts).
  * Any new or edited review changes the facts, so the cache invalidates by
  * construction - only computed fallbacks need the TTL above.

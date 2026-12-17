@@ -1,5 +1,8 @@
 import { z } from "zod";
 import type { TeamAnalysis } from "@/lib/ai/facts";
+import { monthLabel } from "@/lib/period";
+import type { ReviewRecord, ScoreSet } from "@/lib/types";
+import { assertGroundedNumbers, findUngroundedNumbers } from "./grounding";
 
 const evidenceRefSchema = z.string().trim().min(1).max(12);
 
@@ -183,6 +186,56 @@ export function validateTeamPulseForFacts(
     );
   }
 
+  // Hard number grounding where an invented figure would mislead most: an
+  // attention reason must be traceable to that item's own evidence.
+  for (const item of pulse.attention) {
+    const sources = item.evidence.map(
+      (ref) => analysis.factsById.get(ref)?.text ?? "",
+    );
+    assertGroundedNumbers(item.reason, sources, "attention reason");
+  }
+
+  // Softer fields: a false positive must not discard an otherwise grounded
+  // answer, so these only warn. The summary is included here because
+  // legitimate derived aggregates (team average, flag counts) are computed
+  // values that by design do not appear in the fact catalog.
+  const warnUngrounded = (
+    text: string,
+    sources: string[],
+    field: string,
+  ): void => {
+    const missing = findUngroundedNumbers(text, sources);
+    if (missing.length > 0) {
+      console.warn(
+        `[team-pulse] ${field} cites ungrounded numbers: ${missing.join(", ")}`,
+      );
+    }
+  };
+  warnUngrounded(
+    pulse.summary,
+    analysis.facts.map((fact) => fact.text),
+    "summary",
+  );
+  warnUngrounded(
+    pulse.headline,
+    analysis.facts.map((fact) => fact.text),
+    "headline",
+  );
+  for (const theme of pulse.themes) {
+    warnUngrounded(
+      `${theme.label} ${theme.detail}`,
+      theme.evidence.map((ref) => analysis.factsById.get(ref)?.text ?? ""),
+      "theme",
+    );
+  }
+  for (const point of pulse.talkingPoints) {
+    warnUngrounded(
+      point.text,
+      point.evidence.map((ref) => analysis.factsById.get(ref)?.text ?? ""),
+      "talking point",
+    );
+  }
+
   return pulse;
 }
 
@@ -210,6 +263,47 @@ export function validateDraftComment(raw: unknown): DraftComment {
     throw new Error(`Comment draft invalid: ${zodIssues(parsed.error)}`);
   }
   return parsed.data;
+}
+
+export interface DraftGroundingContext {
+  scores: ScoreSet;
+  period: string;
+  recentReviews: ReviewRecord[];
+}
+
+/** Scale phrases ("4 of 5", "1-5") describe the instrument, not a claim. */
+function stripScaleReferences(text: string): string {
+  return text.replace(/\bof\s+5\b/gi, "").replace(/\b1\s*[-–]\s*5\b/g, "");
+}
+
+/**
+ * Draft validation plus number grounding: every figure in the comment must
+ * come from the scores, the period or the recent reviews the model was given.
+ */
+export function validateDraftCommentForContext(
+  raw: unknown,
+  context: DraftGroundingContext,
+): DraftComment {
+  const draft = validateDraftComment(raw);
+  const sources = [
+    ...Object.values(context.scores).map(String),
+    context.period,
+    monthLabel(context.period),
+    ...context.recentReviews.flatMap((review) => [
+      review.period,
+      monthLabel(review.period),
+      String(review.outputQuality),
+      String(review.attendance),
+      String(review.teamwork),
+      review.comment,
+    ]),
+  ];
+  assertGroundedNumbers(
+    stripScaleReferences(draft.comment),
+    sources,
+    "comment draft",
+  );
+  return draft;
 }
 
 // ---------- Provider schemas ----------

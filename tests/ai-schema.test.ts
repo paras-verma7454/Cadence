@@ -7,6 +7,7 @@ import {
 import {
   MAX_DRAFT_WORDS,
   validateDraftComment,
+  validateDraftCommentForContext,
   validateTeamPulseForFacts,
 } from "@/lib/ai/schema";
 import { addMonths } from "@/lib/period";
@@ -301,6 +302,18 @@ describe("validateTeamPulseForFacts", () => {
     const validated = validateTeamPulseForFacts(pulse, analysis);
     expect(validated.themes).toHaveLength(5);
   });
+
+  it("rejects an attention reason citing a number none of its evidence contains", () => {
+    const pulse = goldenPulse();
+    pulse.attention[0].reason = "Alpha's overall dropped by 9 points.";
+    expectPulseRejected(pulse);
+  });
+
+  it("accepts an attention reason whose numbers come from its evidence", () => {
+    const pulse = goldenPulse();
+    pulse.attention[0].reason = "Alpha's overall fell from 5.00 to 3.00.";
+    expect(() => validateTeamPulseForFacts(pulse, analysis)).not.toThrow();
+  });
 });
 
 describe("validateDraftComment", () => {
@@ -334,5 +347,54 @@ describe("validateDraftComment", () => {
     for (const raw of [null, "a comment", 42, []]) {
       expectDraftRejected(raw);
     }
+  });
+});
+
+describe("validateDraftCommentForContext", () => {
+  const context = {
+    scores: { outputQuality: 4, attendance: 3, teamwork: 2 },
+    period: "2026-11",
+    recentReviews: [
+      makeReview(ALPHA_ID, "2026-10", {
+        outputQuality: 3,
+        attendance: 4,
+        teamwork: 3,
+        comment: "Handed off the billing work.",
+      }),
+    ],
+  };
+
+  it("accepts a comment whose numbers come from the scores and history", () => {
+    const raw = {
+      comment:
+        "Output quality held at 4, and your 2 on teamwork is the one to lift - attendance at 3 matches last month.",
+    };
+    expect(validateDraftCommentForContext(raw, context).comment).toContain(
+      "teamwork",
+    );
+  });
+
+  it("allows scale references like '4 of 5'", () => {
+    expect(() =>
+      validateDraftCommentForContext(
+        {
+          comment:
+            "You scored 4 of 5 on output - keep that bar high and let's talk about the rest.",
+        },
+        context,
+      ),
+    ).not.toThrow();
+  });
+
+  it("rejects an invented figure", () => {
+    expect(() =>
+      validateDraftCommentForContext(
+        {
+          comment:
+            "You improved by 9 points this month - well done, keep it going.",
+        },
+        context,
+      ),
+    ).toThrow(/comment draft.*9/);
   });
 });
