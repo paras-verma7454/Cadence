@@ -1,0 +1,300 @@
+{
+  "manager": { "name": "Priya Nair", "title": "Engineering Manager" },
+  "employees": [
+    {
+      "name": "Aarav Mehta",
+      "title": "Senior Frontend Engineer",
+      "pattern": "slow-decline",
+      "reviews": [
+        { "outputQuality": 5, "attendance": 5, "teamwork": 5, "comment": "Strongest quarter I've seen from Aarav - he shipped the billing revamp ahead of schedule and his code review notes were excellent." },
+        { "outputQuality": 5, "attendance": 5, "teamwork": 5, "comment": "Still excellent output, though he is carrying a lot alone. Encouraged him to delegate more instead of doing everything himself." },
+        { "outputQuality": 5, "attendance": 4, "teamwork": 4, "comment": "Delivery on the reporting module slipped by a week. Quality is still good, but he needs to flag risk earlier." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Solid work overall, but he missed standup twice this month and the team noticed the quieter presence in review." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Slipping delivery again on the settings page, and review turnaround on his PRs went from hours to days." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 3, "comment": "Output is still okay, but attendance is becoming a pattern - three missed standups and a missed sprint review. We talked about it directly." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 3, "comment": "A hard month. Delivery slipped on two commitments, he was often unavailable in the afternoon, and pairing sessions dropped off." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 3, "comment": "Scores reflect a sustained dip: delivery keeps slipping and his presence in ceremonies is minimal. We agreed on a concrete recovery plan." }
+      ]
+    },
+    {
+      "name": "Sofia Rossi",
+      "title": "Product Designer",
+      "pattern": "sudden-drop",
+      "reviews": [
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Reliable month - the dashboard redesign landed on time and QA found very little." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Good output and steady collaboration with engineering. A few files needed handoff clarity at the end." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Consistent delivery. She is quiet in reviews, but her written specs are clear." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Solid month. One late handoff to engineering, but she communicated it." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Steady as usual. I'd like her to speak up more in critique, but the work is dependable." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Good month overall - the design system audit was thorough and well received." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Still dependable. She flagged a scope risk early, which I appreciated." },
+        { "outputQuality": 3, "attendance": 2, "teamwork": 3, "comment": "Sofia had several unplanned absences this month and the final deliverable missed its deadline. Attendance of 2 reflects that; I'm concerned and we are meeting to sort out what is going on." }
+      ]
+    },
+    {
+      "name": "Kwame Osei",
+      "title": "Backend Engineer",
+      "pattern": "top-performer",
+      "reviews": [
+        { "outputQuality": 5, "attendance": 5, "teamwork": 5, "comment": "Kwame led the payments migration end to end - zero downtime and the postmortem doc was the best I've seen this year." },
+        { "outputQuality": 5, "attendance": 5, "teamwork": 5, "comment": "Outstanding. He unblocked two teammates on the auth refactor and still delivered his own scope early." },
+        { "outputQuality": 5, "attendance": 5, "teamwork": 5, "comment": "Another excellent month - the latency fix cut p95 by 40% and he mentored the two new hires through their first PRs." },
+        { "outputQuality": 5, "attendance": 5, "teamwork": 5, "comment": "Five across the board. He presented the incident review to the whole org and the follow-ups are already closed." },
+        { "outputQuality": 5, "attendance": 5, "teamwork": 5, "comment": "Kwame is operating a level above his title - great pairing help with QA, and he never lets a review sit." },
+        { "outputQuality": 5, "attendance": 5, "teamwork": 5, "comment": "Flawless delivery on the search reindex, and his design doc is now the template the team uses." },
+        { "outputQuality": 5, "attendance": 5, "teamwork": 5, "comment": "Consistently the person others go to. He covered for a teammate on leave without dropping any of his own commitments." },
+        { "outputQuality": 5, "attendance": 5, "teamwork": 5, "comment": "Anchored the quarter: shipped the pricing API, mentored three engineers, and ran a clean on-call rotation. Five across the board." }
+      ]
+    },
+    {
+      "name": "Mei Lin Chen",
+      "title": "QA Engineer",
+      "pattern": "new-joiner",
+      "reviews": [
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "First month is mostly onboarding - environment setup took a while, but she is asking the right questions and ramping on the QA suite." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Ramp-up is going well: she now owns two test suites and her bug reports are precise. Onboarding goals met ahead of plan." }
+      ]
+    },
+    {
+      "name": "Diego Herrera",
+      "title": "DevOps Engineer",
+      "pattern": "steady-improver",
+      "reviews": [
+        { "outputQuality": 2, "attendance": 3, "teamwork": 2, "comment": "Early days but uneven - the deployment scripts were unreliable and he needed a lot of direction." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 2, "comment": "Better. He fixed the staging pipeline, but attendance at planning was spotty." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 3, "comment": "Steady progress. He is taking notes seriously and asking before guessing." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 3, "comment": "He now owns the nightly build. Review turnaround still needs prompting, but the trend is right." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "Clear improvement - he led the log cleanup and was present in every incident call." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Growing ownership: he proposed the cost-saving change himself and followed it through to production." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Really solid month. He handled on-call solo and the postmortem was thorough." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Four across the board. Diego has become the person I trust with the infrastructure backlog - a big change from where he started." }
+      ]
+    },
+    {
+      "name": "Hannah Okafor",
+      "title": "Product Manager",
+      "pattern": "mid-performer",
+      "skipMonthAfterIndex": 3,
+      "reviews": [
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Good first full quarter on the roadmap - stakeholders are happy and she runs a tight review." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Output dipped a bit while she covered for a teammate on leave, but the collaboration was there." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Solid planning, though she missed standup a few times. The roadmap is still on track." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 4, "comment": "Mixed month - strong discovery work, weaker follow-through on the spec updates." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Back after the missed month - she picked the roadmap back up quickly and I appreciate her honesty about needing the time off." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "Recovering well. Review turnaround on her specs was slow, but she took the feedback directly." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Good month - clear prioritization and better handoff clarity to engineering." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Ending on a strong note. She is dependable with stakeholders and the roadmap is in good shape." }
+      ]
+    },
+    {
+      "name": "Tomasz Kowalski",
+      "title": "Data Engineer",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Good month - the warehouse migration landed cleanly and his SQL reviews are careful." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "The context switching between the two pipelines cost him some focus, but nothing was dropped." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Delivery was fine; he missed standup twice without flagging it. We talked about it." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Solid technical work, though review turnaround was slow on the dbt changes." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 4, "comment": "A patchy month - he was stretched across three requests and the docs slipped." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Recovered well. He closed the backlog of data tickets and helped QA with fixtures." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "Mixed again - great analysis on the churn model, but handoff clarity to the dashboard team was poor." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Steady finish. He is a reliable engineer when the scope is clear, and we agreed to protect his focus time." }
+      ]
+    },
+    {
+      "name": "Anika Sharma",
+      "title": "UX Researcher",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "Good research plan, but the synthesis took longer than expected and the team was waiting." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Strong month - the interviews shaped the onboarding redesign and she presented clearly." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 4, "comment": "She was blocked on design handoff for a week and didn't escalate. We agreed she'll raise it sooner." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 3, "comment": "Mixed: useful findings, but review turnaround on the report was slow." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Better presence in critique. The context switching between two studies hurt the depth a bit." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Solid output. The survey analysis was sharp; the summary could have been tighter." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Back on track - she paired with the new designer and handoff clarity improved noticeably." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Good close to the period. Research is landing in decisions now, not just documents." }
+      ]
+    },
+    {
+      "name": "Lucas Moreau",
+      "title": "Mobile Engineer",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Solid release, though a crash slipped to production and the hotfix took two days." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 3, "comment": "He missed standup a few times and the ticket updates stopped. Output was okay." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Good bounce-back - the offline mode work was well tested and well documented." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "Mixed month. Blocked on design handoff for the profile screen, and review turnaround lagged." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Decent delivery. There is too much context switching between iOS and Android right now." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 3, "comment": "Quiet month - nothing broken, nothing shipped early. I'd like more initiative." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Strong month: he owned the accessibility pass and it shows." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "Finishing mid. He needs a clearer focus area; we're splitting his mobile scope next cycle." }
+      ]
+    },
+    {
+      "name": "Yuki Tanaka",
+      "title": "Visual Designer",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Beautiful exploration work, but handoff clarity to engineering was thin - devs had questions all week." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Good collaboration. She took critique well and iterated quickly." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Missed standup twice and the marketing assets slipped. The design quality itself was high." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Solid month. The icon set is consistent now, which the team appreciates." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Blocked on design handoff from product for a few days; she used the time well on the audit." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Great month - the brand refresh pages came together and she presented confidently." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 4, "comment": "Uneven. The context switching between campaign work and product work diluted both." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Strong finish. Her component specs are now the reference for the Crystal Group design system." }
+      ]
+    },
+    {
+      "name": "Zara Abbasi",
+      "title": "QA Automation Engineer",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Good automation coverage on the checkout flow, though review turnaround on her test PRs was slow." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "She missed standup once but caught a regression that would have shipped. Net positive." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Solid month. The flaky test cleanup saved the team real time." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 4, "comment": "Mixed - good bug reports, but triage was slow and handoff clarity to devs could improve." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "She gave great pairing help to the mobile team, walking them through the test harness." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "The context switching across three squads is hurting her focus. Let's narrow that." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Strong - she owned the release checklist and nothing escaped." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Good finish. Automation is in better shape, and she is mentoring the new QA hire." }
+      ]
+    },
+    {
+      "name": "Mateo Silva",
+      "title": "Platform Engineer",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Reliable infra work - the cluster upgrade went smoothly with no downtime." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "He was stretched across incidents and missed standup a couple of times. Output held up though." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Solid. Review turnaround on the Terraform changes was slow but the quality was there." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Good month. The cost dashboards are finally live and useful." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 4, "comment": "Patchy - the context switching between on-call and the migration left both half done." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Better. He finished the migration and documented it well." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Mixed: the alerting redesign is good, but handoff clarity to the SRE rotation needs work." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Steady close. Platform is stable and he is a dependable on-call partner." }
+      ]
+    },
+    {
+      "name": "Niamh O'Brien",
+      "title": "Product Analyst",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 3, "attendance": 3, "teamwork": 4, "comment": "Good questions, but the analysis took too long and the deck landed late." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Strong stakeholder work this month; the metric definitions are much clearer now." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Solid month. She missed standup twice but posted updates in the channel, which I appreciate." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 3, "comment": "Mixed - the funnel analysis was useful, but review turnaround on the doc was slow." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Great month. She pushed back on a vague request and turned it into a sharp experiment plan." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "Uneven. The context switching between pricing and retention work diluted both." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Good recovery - handoff clarity with the PM improved and the dashboard is live." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Strong finish. She is becoming the default person for question framing on the team." }
+      ]
+    },
+    {
+      "name": "Ravi Patel",
+      "title": "Security Engineer",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Thorough threat model, though the summary was too dense for the product team to use." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Good month - the dependency audit found real issues and he drove the fixes." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Solid. He missed standup once; the penetration test report was late but high quality." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "Mixed: great triage, but handoff clarity to the incident owners was poor." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Excellent month - he ran the security training and made it genuinely useful." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Review turnaround on his designs is slow, and the context switching between audits is showing." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "Uneven - two audits behind schedule, though the findings he did ship were strong." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Good finish. Security posture is better, and he is pairing more with platform." }
+      ]
+    },
+    {
+      "name": "Camille Dubois",
+      "title": "Brand Designer",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Lovely visual work, but handoff clarity to engineering was a recurring complaint in retro." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 3, "comment": "She missed standup twice and the spec was late; the collaboration otherwise was good." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Strong month - the mobile onboarding flow tested really well." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Solid. She is taking critique better and iterating faster." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 3, "comment": "Blocked on design handoff from the brand team, and the context switching between projects hurt her focus." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Great month - the pricing page redesign shipped and conversion is up in the first week." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Good work, though review turnaround on her files was slow." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Strong close. She is owning the design system contributions now, not just using it." }
+      ]
+    },
+    {
+      "name": "Noah Kim",
+      "title": "Full Stack Engineer",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Good delivery on the notifications feature; the code was clean but under-tested." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Solid month. He was blocked on design handoff for a few days and used the time on bug fixes." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 4, "comment": "He missed standup more than once and the ticket updates were vague. Output was okay." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Strong month - he owned the API pagination work end to end." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "Mixed. The context switching between support tickets and feature work left neither finished." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Review turnaround on his PRs is slow, and handoff clarity to QA was poor." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Excellent month - he mentored the new joiner and still shipped his scope." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Good finish. Reliable engineer, and the testing habits are visibly better." }
+      ]
+    },
+    {
+      "name": "Fatima Al-Hassan",
+      "title": "Machine Learning Engineer",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Solid model evaluation work; the write-up was clear and the caveats were honest." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "She missed standup a couple of times while deep in the training runs, but the results were good." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "Mixed - promising experiment, but the documentation wasn't usable by the product team." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Strong month. The latency improvements are real and measurable." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 4, "comment": "The context switching between two model requests slowed both down." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Good output, though review turnaround on her notebooks was slow." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Solid. She gave great pairing help to the data team on the feature store." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Good close - she is shipping smaller, safer changes now and it shows." }
+      ]
+    },
+    {
+      "name": "Oliver Grant",
+      "title": "QA Lead",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "The release was stable, but review turnaround on test plans was slow and the team felt it." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Good month - he reorganized the regression suite and cut the run time in half." },
+        { "outputQuality": 3, "attendance": 3, "teamwork": 4, "comment": "He missed standup twice and triage backed up. The team picked up the slack." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Solid. Handoff clarity between QA and devs improved noticeably." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Mixed - the context switching between two releases left the exploratory testing thin." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "Better. He paired with the new QA hire and the bug reports got sharper." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Strong month - zero escapes in the release and the checklist is finally being followed." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Good finish. QA is in decent shape and he is leading without being asked." }
+      ]
+    },
+    {
+      "name": "Ingrid Larsen",
+      "title": "Senior Product Manager",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Clear roadmap thinking, though the spec was late and engineering was waiting." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Strong stakeholder work. She missed standup twice but the written updates were excellent." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Solid month. The discovery interviews reshaped the scope in a good way." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Mixed - good prioritization, but handoff clarity to design was weak." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "The context switching between two launches cost her focus; both slipped a little." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Good output. Review turnaround on PRDs is slow and it blocks the team." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Back on track - she unblocked the design handoff question in a day." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Strong close. She is decisive with scope now and the team feels it." }
+      ]
+    },
+    {
+      "name": "Samuel Adeyemi",
+      "title": "Frontend Engineer",
+      "pattern": "mid-performer",
+      "reviews": [
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Good first months - the component library work is solid, though review turnaround on his PRs is slow." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 3, "comment": "He missed standup twice and the CSS refactor slipped. The quality itself was fine." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Strong month - he fixed the long-standing accessibility bugs and tested them well." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 3, "comment": "Mixed. Blocked on design handoff for the settings page, and the context switching hurt his focus." },
+        { "outputQuality": 4, "attendance": 3, "teamwork": 4, "comment": "Solid delivery. He is asking better questions in planning." },
+        { "outputQuality": 3, "attendance": 4, "teamwork": 4, "comment": "Good month, though handoff clarity to QA could improve - two tickets came back." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 3, "comment": "Uneven - great pairing help with the new hire, but his own scope slipped." },
+        { "outputQuality": 4, "attendance": 4, "teamwork": 4, "comment": "Good finish. He is reliable now and the frontend codebase is cleaner for it." }
+      ]
+    }
+  ]
+}

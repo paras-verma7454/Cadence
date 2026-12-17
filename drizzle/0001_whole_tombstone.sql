@@ -1,0 +1,1 @@
+DROP INDEX "reviews_employee_period_idx";
